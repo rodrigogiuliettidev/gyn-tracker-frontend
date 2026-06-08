@@ -9,6 +9,7 @@ import { Flame } from "lucide-react";
 import { BottomNav } from "./_components/bottom-nav";
 import { ConsistencyTracker } from "./_components/consistency-tracker";
 import { WorkoutDayCard } from "./_components/workout-day-card";
+import { NoPlanBanner } from "./_components/no-plan-banner";
 
 export default async function Home() {
   const session = await authClient.getSession({
@@ -62,7 +63,7 @@ export default async function Home() {
         </div>
 
         <p
-          className="relative text-[22px] uppercase leading-[1.15] text-background"
+          className="relative text-[22px] uppercase leading-[1.15] text-photo-foreground"
           style={{ fontFamily: "var(--font-anton)" }}
         >
           Gym Tracker
@@ -70,10 +71,10 @@ export default async function Home() {
 
         <div className="relative flex w-full items-end justify-between">
           <div className="flex flex-col gap-1.5">
-            <h1 className="font-heading text-2xl font-semibold leading-[1.05] text-background">
+            <h1 className="font-heading text-2xl font-semibold leading-[1.05] text-photo-foreground">
               Olá, {userName}
             </h1>
-            <p className="font-heading text-sm leading-[1.15] text-background/70">
+            <p className="font-heading text-sm leading-[1.15] text-photo-foreground/70">
               Bora treinar hoje?
             </p>
           </div>
@@ -84,6 +85,8 @@ export default async function Home() {
           </div>
         </div>
       </div>
+
+      {needsOnboarding && <NoPlanBanner />}
 
       <div className="flex flex-col gap-3 px-5 pt-5">
         <div className="flex items-center justify-between">

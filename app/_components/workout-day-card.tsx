@@ -39,29 +39,29 @@ export function WorkoutDayCard({
           className="pointer-events-none object-cover"
         />
       )}
-      <div className="absolute inset-0 bg-foreground/40" />
+      <div className="absolute inset-0 bg-black/50" />
       <div className="relative">
-        <div className="flex items-center gap-1 rounded-full bg-background/16 px-2.5 py-1.5 backdrop-blur-sm">
-          <Calendar className="size-3.5 text-background" />
-          <span className="font-heading text-xs font-semibold uppercase text-background">
+        <div className="flex items-center gap-1 rounded-full bg-photo-foreground/16 px-2.5 py-1.5 backdrop-blur-sm">
+          <Calendar className="size-3.5 text-photo-foreground" />
+          <span className="font-heading text-xs font-semibold uppercase text-photo-foreground">
             {WEEKDAY_LABELS[weekDay]}
           </span>
         </div>
       </div>
       <div className="relative flex flex-col gap-2">
-        <h3 className="font-heading text-2xl font-semibold leading-[1.05] text-background">
+        <h3 className="font-heading text-2xl font-semibold leading-[1.05] text-photo-foreground">
           {name}
         </h3>
         <div className="flex items-start gap-2">
           <div className="flex items-center gap-1">
-            <Timer className="size-3.5 text-background/70" />
-            <span className="font-heading text-xs text-background/70">
+            <Timer className="size-3.5 text-photo-foreground/70" />
+            <span className="font-heading text-xs text-photo-foreground/70">
               {durationInMinutes}min
             </span>
           </div>
           <div className="flex items-center gap-1">
-            <Dumbbell className="size-3.5 text-background/70" />
-            <span className="font-heading text-xs text-background/70">
+            <Dumbbell className="size-3.5 text-photo-foreground/70" />
+            <span className="font-heading text-xs text-photo-foreground/70">
               {exercisesCount} exercícios
             </span>
           </div>

@@ -80,7 +80,7 @@ export default async function WorkoutPlanPage({
         </div>
 
         <p
-          className="relative text-[22px] uppercase leading-[1.15] text-background"
+          className="relative text-[22px] uppercase leading-[1.15] text-photo-foreground"
           style={{ fontFamily: "var(--font-anton)" }}
         >
           Gym Tracker
@@ -92,7 +92,7 @@ export default async function WorkoutPlanPage({
               <Goal className="size-4" />
               {name}
             </Badge>
-            <h1 className="font-heading text-2xl font-semibold leading-[1.05] text-background">
+            <h1 className="font-heading text-2xl font-semibold leading-[1.05] text-photo-foreground">
               Plano de Treino
             </h1>
           </div>
