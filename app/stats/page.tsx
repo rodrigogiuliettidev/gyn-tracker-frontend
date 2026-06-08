@@ -1,7 +1,11 @@
 import { redirect } from "next/navigation";
 import { authClient } from "@/app/_lib/auth-client";
 import { headers } from "next/headers";
-import { getStats, getHomeData, getUserTrainData } from "@/app/_lib/api/fetch-generated";
+import {
+  getStats,
+  getHomeData,
+  getUserTrainData,
+} from "@/app/_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import { CircleCheck, CirclePercent, Hourglass } from "lucide-react";
 import { BottomNav } from "@/app/_components/bottom-nav";
@@ -58,7 +62,7 @@ export default async function StatsPage() {
           className="text-[22px] uppercase leading-[1.15] text-foreground"
           style={{ fontFamily: "var(--font-anton)" }}
         >
-          Fit.ai
+          Gym Tracker
         </p>
       </div>
 

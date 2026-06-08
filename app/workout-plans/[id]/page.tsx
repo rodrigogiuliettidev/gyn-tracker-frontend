@@ -1,7 +1,11 @@
 import { redirect } from "next/navigation";
 import { authClient } from "@/app/_lib/auth-client";
 import { headers } from "next/headers";
-import { getWorkoutPlan, getHomeData, getUserTrainData } from "@/app/_lib/api/fetch-generated";
+import {
+  getWorkoutPlan,
+  getHomeData,
+  getUserTrainData,
+} from "@/app/_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import Image from "next/image";
 import Link from "next/link";
@@ -79,7 +83,7 @@ export default async function WorkoutPlanPage({
           className="relative text-[22px] uppercase leading-[1.15] text-background"
           style={{ fontFamily: "var(--font-anton)" }}
         >
-          Fit.ai
+          Gym Tracker
         </p>
 
         <div className="relative flex w-full items-end justify-between">
@@ -100,10 +104,7 @@ export default async function WorkoutPlanPage({
           day.isRest ? (
             <RestDayCard key={day.id} weekDay={day.weekDay} />
           ) : (
-            <Link
-              key={day.id}
-              href={`/workout-plans/${id}/days/${day.id}`}
-            >
+            <Link key={day.id} href={`/workout-plans/${id}/days/${day.id}`}>
               <WorkoutDayCard
                 name={day.name}
                 weekDay={day.weekDay}

@@ -25,6 +25,10 @@ export default async function Home() {
     getUserTrainData(),
   ]);
 
+  if (homeData.status === 404 || homeData.status === 401) {
+    redirect("/onboarding");
+  }
+
   if (homeData.status !== 200) {
     throw new Error("Failed to fetch home data");
   }
@@ -61,7 +65,7 @@ export default async function Home() {
           className="relative text-[22px] uppercase leading-[1.15] text-background"
           style={{ fontFamily: "var(--font-anton)" }}
         >
-          Fit.ai
+          Gym Tracker
         </p>
 
         <div className="relative flex w-full items-end justify-between">
