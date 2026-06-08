@@ -3,7 +3,7 @@ import { authClient } from "@/app/_lib/auth-client";
 import { headers } from "next/headers";
 import { getHomeData, getUserTrainData } from "@/app/_lib/api/fetch-generated";
 import dayjs from "dayjs";
-import { Chat } from "@/app/_components/chat";
+import { ChatFake } from "@/app/_components/chat-fake";
 
 export default async function OnboardingPage() {
   const session = await authClient.getSession({
@@ -29,6 +29,6 @@ export default async function OnboardingPage() {
   }
 
   return (
-    <Chat embedded initialMessage="Quero começar a melhorar minha saúde!" />
+    <ChatFake embedded initialMessage="Quero começar a melhorar minha saúde!" />
   );
 }
