@@ -38,14 +38,14 @@ export default async function AuthPage() {
 
       <div className="relative z-10 flex flex-col items-center gap-15 rounded-t-[20px] bg-black px-5 pb-10 pt-12">
         <div className="flex w-full flex-col items-center gap-6">
-          <h1 className="w-full text-center font-heading text-[32px] font-semibold leading-[1.05] text-primary-foreground">
+          <h1 className="w-full text-center font-heading text-[32px] font-semibold leading-[1.05]">
             O app que vai transformar a forma como você treina.
           </h1>
 
           <SignInWithGoogle />
         </div>
 
-        <p className="font-heading text-xs leading-[1.4] text-primary-foreground/70">
+        <p className="font-heading text-xs leading-[1.4]">
           ©2026 Copyright Gym Tracker. Todos os direitos reservados
         </p>
       </div>
