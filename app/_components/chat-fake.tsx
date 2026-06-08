@@ -8,6 +8,7 @@ import "streamdown/styles.css";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -33,6 +34,7 @@ interface ChatFakeProps {
 }
 
 export function ChatFake({ embedded = false, initialMessage }: ChatFakeProps) {
+  const router = useRouter();
   const [chatParams, setChatParams] = useQueryStates({
     chat_open: parseAsBoolean.withDefault(false),
     chat_initial_message: parseAsString,
@@ -78,6 +80,18 @@ export function ChatFake({ embedded = false, initialMessage }: ChatFakeProps) {
 
       const data = await response.json();
 
+      if (!response.ok || !data.message) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            content: "Ops! Ocorreu um erro. Tente recarregar a página.",
+          },
+        ]);
+        return;
+      }
+
       setMessages((prev) => [
         ...prev,
         {
@@ -86,6 +100,10 @@ export function ChatFake({ embedded = false, initialMessage }: ChatFakeProps) {
           content: data.message,
         },
       ]);
+
+      if (data.workoutPlanCreated) {
+        setTimeout(() => router.push("/"), 2000);
+      }
     } finally {
       setIsLoading(false);
     }

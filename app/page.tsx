@@ -1,7 +1,13 @@
 import { redirect } from "next/navigation";
 import { authClient } from "@/app/_lib/auth-client";
 import { headers } from "next/headers";
-import { getHomeData, getUserTrainData } from "./_lib/api/fetch-generated";
+import {
+  getHomeData,
+  getUserTrainData,
+  getTodayQuiz,
+  listFeedPosts,
+  listMyWorkoutSessions,
+} from "./_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +16,8 @@ import { BottomNav } from "./_components/bottom-nav";
 import { ConsistencyTracker } from "./_components/consistency-tracker";
 import { WorkoutDayCard } from "./_components/workout-day-card";
 import { NoPlanBanner } from "./_components/no-plan-banner";
+import { FeedClient } from "./feed/_components/feed-client";
+import { QuizCard } from "./_components/quiz-card";
 
 export default async function Home() {
   const session = await authClient.getSession({
@@ -21,9 +29,12 @@ export default async function Home() {
   if (!session.data?.user) redirect("/auth");
 
   const today = dayjs();
-  const [homeData, trainData] = await Promise.all([
+  const [homeData, trainData, feedResult, sessionsResult, quizResult] = await Promise.all([
     getHomeData(today.format("YYYY-MM-DD")),
     getUserTrainData(),
+    listFeedPosts(),
+    listMyWorkoutSessions(),
+    getTodayQuiz({ date: today.format("YYYY-MM-DD") }),
   ]);
 
   if (homeData.status === 404 || homeData.status === 401) {
@@ -140,6 +151,33 @@ export default async function Home() {
           </Link>
         </div>
       )}
+
+      {quizResult.status === 200 && (
+        <div className="flex flex-col gap-3 px-5 pt-2">
+          <h2 className="font-heading text-lg font-semibold text-foreground">
+            Quiz do Dia
+          </h2>
+          <QuizCard questions={quizResult.data.questions} />
+        </div>
+      )}
+
+      <div className="flex flex-col gap-3 px-5 pt-2">
+        <div className="flex items-center justify-between">
+          <h2 className="font-heading text-lg font-semibold text-foreground">
+            Feed
+          </h2>
+          <Link href="/feed" className="font-heading text-xs text-primary">
+            Ver mais
+          </Link>
+        </div>
+        <FeedClient
+          initialPosts={feedResult.status === 200 ? feedResult.data.posts : []}
+          initialNextCursor={feedResult.status === 200 ? feedResult.data.nextCursor : undefined}
+          workoutSessions={sessionsResult.status === 200 ? sessionsResult.data.sessions : []}
+          userName={session.data.user.name ?? ""}
+          userImageUrl={session.data.user.image ?? undefined}
+        />
+      </div>
 
       <BottomNav />
     </div>

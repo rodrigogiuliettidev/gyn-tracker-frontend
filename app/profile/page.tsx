@@ -1,12 +1,13 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { authClient } from "@/app/_lib/auth-client";
-import { getUserTrainData, getHomeData } from "@/app/_lib/api/fetch-generated";
+import { getUserTrainData, getHomeData, listUserNotes } from "@/app/_lib/api/fetch-generated";
 import dayjs from "dayjs";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Weight, Ruler, BicepsFlexed, User } from "lucide-react";
 import { LogoutButton } from "./_components/logout-button";
+import { NotesSection } from "./_components/notes-section";
 
 export default async function ProfilePage() {
   const session = await authClient.getSession({
@@ -17,9 +18,10 @@ export default async function ProfilePage() {
 
   if (!session.data?.user) redirect("/auth");
 
-  const [trainData, homeData] = await Promise.all([
+  const [trainData, homeData, notesData] = await Promise.all([
     getUserTrainData(),
     getHomeData(dayjs().format("YYYY-MM-DD")),
+    listUserNotes(),
   ]);
 
   if (trainData.status !== 200) {
@@ -129,6 +131,10 @@ export default async function ProfilePage() {
         </div>
 
         <LogoutButton />
+
+        <NotesSection
+          initialNotes={notesData.status === 200 ? notesData.data.notes : []}
+        />
       </div>
 
       <BottomNav activePage="profile" />
